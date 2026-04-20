@@ -1,0 +1,92 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: $sp-10 $sp-4;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  @include card;
+  padding: $sp-10 $sp-8;
+
+  @include breakpoint-up(md) { padding: $sp-12 $sp-10; }
+}
+
+.home {
+  font-size: $fs-xs;
+  color: $color-ink-muted;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: $sp-6;
+
+  &:hover { color: $color-primary; }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $color-primary;
+  font-weight: $fw-semibold;
+  margin-bottom: $sp-3;
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 $sp-8;
+  line-height: 1.1;
+}
+
+.meta {
+  display: grid;
+  gap: $sp-4;
+  margin-bottom: $sp-8;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding-bottom: $sp-4;
+  border-bottom: 1px solid $color-border;
+  margin: 0;
+
+  dt {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-ink-muted;
+    font-weight: $fw-semibold;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $fs-base;
+    color: $color-ink;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.lockout, .statusNote {
+  padding: $sp-4 $sp-5;
+  background: $color-warning-tint;
+  border: 1px solid rgba($color-warning, 0.3);
+  border-radius: $radius-md;
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+  line-height: 1.5;
+
+  a { color: $color-primary; font-weight: $fw-medium; }
+}
+
+.statusNote {
+  background: $color-surface-raised;
+  border-color: $color-border;
+}

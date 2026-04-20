@@ -1,0 +1,427 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-lg;
+  position: relative;
+  isolation: isolate;
+}
+
+.head {
+  padding: $sp-6 $sp-6 $sp-4;
+  border-bottom: 1px solid $color-border;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $sp-4;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(
+      90deg,
+      $color-primary 0 20%,
+      #d26240 20% 45%,
+      #e5a068 45% 70%,
+      $color-secondary 70% 100%
+    );
+    z-index: 1;
+  }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $color-primary;
+  font-weight: $fw-semibold;
+  margin: 0;
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: $fs-xl;
+  font-weight: $fw-semibold;
+  letter-spacing: -0.015em;
+  margin: $sp-1 0 0;
+  line-height: 1.15;
+}
+
+.step {
+  font-size: $fs-xs;
+  color: $color-ink-subtle;
+  letter-spacing: 0.05em;
+}
+
+.body {
+  padding: $sp-6;
+}
+
+// ------- Calendar step -------
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $sp-4;
+}
+
+.monthLabel {
+  font-family: $font-serif;
+  font-size: $fs-lg;
+  font-weight: $fw-semibold;
+}
+
+.navBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  display: grid;
+  place-items: center;
+  background: $color-surface;
+  color: $color-ink;
+  transition: all $dur-fast $ease-out;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-tint;
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+  @include focus-ring;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: $sp-5;
+}
+
+.dow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $color-ink-subtle;
+  padding: $sp-2 0;
+}
+
+.day {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  color: $color-ink;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+  position: relative;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-tint;
+    color: $color-primary;
+  }
+
+  &:disabled {
+    color: $color-ink-subtle;
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &.isToday {
+    font-weight: $fw-semibold;
+  }
+
+  &.isSelected {
+    background: $color-ink;
+    color: $color-bg;
+    border-color: $color-ink;
+    &:hover { background: $color-ink; color: $color-bg; }
+  }
+
+  &.isOtherMonth { color: $color-ink-subtle; opacity: 0.4; }
+
+  @include focus-ring;
+}
+
+.dayDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: $color-primary;
+  margin-top: 2px;
+}
+
+.isSelected .dayDot { background: $color-bg; }
+
+// ------- Slot list -------
+.slotsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: $sp-3;
+}
+
+.slotsDate {
+  font-family: $font-serif;
+  font-size: $fs-md;
+  font-weight: $fw-semibold;
+}
+
+.slotsTz {
+  font-size: $fs-xs;
+  color: $color-ink-subtle;
+  letter-spacing: 0.05em;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $sp-2;
+  @include breakpoint-up(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.slot {
+  padding: $sp-3 $sp-2;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-ink;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+  font-variant-numeric: tabular-nums;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+    background: $color-primary-tint;
+  }
+  &:disabled {
+    color: $color-ink-subtle;
+    background: $color-surface-raised;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    text-decoration-color: rgba(0, 0, 0, 0.2);
+  }
+  @include focus-ring;
+}
+
+.empty {
+  padding: $sp-6 $sp-4;
+  text-align: center;
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+  background: $color-surface-raised;
+  border-radius: $radius-md;
+  border: 1px dashed $color-border-strong;
+}
+
+// ------- Contact form -------
+.backBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: $sp-4;
+
+  &:hover { color: $color-primary; }
+  @include focus-ring;
+}
+
+.summary {
+  background: $color-primary-tint;
+  border: 1px solid rgba($color-primary, 0.2);
+  border-radius: $radius-md;
+  padding: $sp-3 $sp-4;
+  margin-bottom: $sp-5;
+  font-size: $fs-sm;
+
+  strong { display: block; font-family: $font-serif; font-size: $fs-md; margin-bottom: 2px; font-weight: $fw-semibold; }
+}
+
+.fieldGrid {
+  display: grid;
+  gap: $sp-4;
+  grid-template-columns: 1fr;
+  @include breakpoint-up(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  &.full { grid-column: 1 / -1; }
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-ink-muted;
+  font-weight: $fw-semibold;
+}
+
+.input {
+  border: 1px solid $color-border-strong;
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: $sp-3 $sp-4;
+  font-size: $fs-base;
+  color: $color-ink;
+  transition: all $dur-fast $ease-out;
+  width: 100%;
+
+  &::placeholder { color: $color-ink-subtle; }
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(184, 67, 31, 0.12);
+  }
+  &[aria-invalid="true"] {
+    border-color: $color-danger;
+  }
+}
+
+.error {
+  font-size: $fs-xs;
+  color: $color-danger;
+}
+
+.placeAutocomplete {
+  display: block;
+  width: 100%;
+  color-scheme: light;
+
+  // Neutralize Material's built-in outline; we draw our own on the host.
+  --gmp-mat-color-outline: transparent;
+  --gmp-mat-color-outline-variant: transparent;
+
+  // Text / surface tokens
+  --gmp-mat-color-surface: transparent;
+  --gmp-mat-color-on-surface: #{$color-ink};
+  --gmp-mat-color-on-surface-variant: #{$color-ink-muted};
+  --gmp-mat-color-primary: #{$color-primary};
+  --gmp-mat-color-on-primary: #{$color-primary-ink};
+
+  // Dropdown tokens
+  --gmp-mat-color-surface-container-low: #{$color-surface};
+  --gmp-mat-color-surface-container: #{$color-surface-raised};
+  --gmp-mat-color-surface-container-high: #{$color-surface-raised};
+  --gmp-mat-color-secondary-container: #{$color-primary-tint};
+  --gmp-mat-color-on-secondary-container: #{$color-ink};
+  --gmp-mat-color-error: #{$color-danger};
+
+  // Our own border treatment, matching .input
+  border: 1px solid $color-border-strong;
+  background: $color-surface;
+  border-radius: $radius-md;
+  transition: all $dur-fast $ease-out;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(184, 67, 31, 0.12);
+  }
+}
+
+.submit {
+  margin-top: $sp-5;
+  width: 100%;
+  padding: $sp-4 $sp-6;
+  background: $color-ink;
+  color: $color-bg;
+  border: 0;
+  border-radius: $radius-md;
+  font-weight: $fw-semibold;
+  font-size: $fs-base;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+  letter-spacing: 0.01em;
+
+  &:hover:not(:disabled) {
+    background: $color-primary;
+  }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  @include focus-ring($color-primary);
+}
+
+.formError {
+  background: $color-danger-tint;
+  border: 1px solid rgba(168, 50, 50, 0.25);
+  color: $color-danger;
+  padding: $sp-3 $sp-4;
+  border-radius: $radius-md;
+  font-size: $fs-sm;
+  margin-bottom: $sp-4;
+}
+
+// ------- Success -------
+.success {
+  text-align: center;
+  padding: $sp-8 $sp-4;
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto $sp-5;
+  border-radius: 50%;
+  background: $color-success-tint;
+  color: $color-success;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.successTitle {
+  font-family: $font-serif;
+  font-size: $fs-2xl;
+  font-weight: $fw-semibold;
+  letter-spacing: -0.02em;
+  margin-bottom: $sp-3;
+}
+
+.successMeta {
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+}
+
+// Loader
+.loader {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: $sp-2;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

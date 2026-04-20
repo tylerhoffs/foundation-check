@@ -1,0 +1,64 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.wrap {
+  @include container($max-w-prose);
+  padding-block: $sp-12 $sp-20;
+}
+
+.home {
+  font-size: $fs-xs;
+  color: $color-ink-muted;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: $sp-8;
+
+  &:hover { color: $color-primary; }
+}
+
+.article {
+  h1 {
+    font-family: $font-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.025em;
+    margin-bottom: $sp-4;
+  }
+
+  h2 {
+    font-family: $font-serif;
+    font-size: $fs-xl;
+    margin: $sp-10 0 $sp-3;
+    font-weight: $fw-medium;
+    color: $color-ink;
+  }
+
+  p {
+    font-size: $fs-md;
+    line-height: $lh-relaxed;
+    color: $color-ink-muted;
+    margin-bottom: $sp-3;
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $color-primary;
+  font-weight: $fw-semibold;
+  margin-bottom: $sp-3;
+}
+
+.lede {
+  font-size: $fs-lg !important;
+  color: $color-ink !important;
+  margin-bottom: $sp-8 !important;
+  font-family: $font-serif;
+  line-height: $lh-snug !important;
+}
+
+.foot {
+  margin-top: $sp-12;
+  font-size: $fs-xs !important;
+  color: $color-ink-subtle !important;
+}

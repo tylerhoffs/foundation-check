@@ -1,0 +1,47 @@
+@use "@/styles/tokens" as *;
+
+.actions {
+  display: grid;
+  gap: $sp-3;
+}
+
+.secondary, .danger {
+  padding: $sp-4 $sp-5;
+  border-radius: $radius-md;
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  text-align: center;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+  border: 1px solid transparent;
+  letter-spacing: 0.01em;
+}
+
+.secondary {
+  background: $color-ink;
+  color: $color-bg;
+  text-decoration: none;
+
+  &:hover { background: $color-primary; color: $color-primary-ink; }
+}
+
+.danger {
+  background: transparent;
+  color: $color-danger;
+  border-color: $color-border;
+
+  &:hover:not(:disabled) {
+    background: $color-danger-tint;
+    border-color: $color-danger;
+  }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.err {
+  margin: 0;
+  font-size: $fs-sm;
+  color: $color-danger;
+  background: $color-danger-tint;
+  padding: $sp-2 $sp-3;
+  border-radius: $radius-sm;
+}

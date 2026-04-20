@@ -1,0 +1,259 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.shell {
+  min-height: 100svh;
+  background: $color-bg;
+}
+
+.topbar {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  padding: $sp-3 $sp-6;
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-family: $font-serif;
+  font-weight: $fw-semibold;
+  color: $color-ink;
+  font-size: $fs-md;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: $sp-5;
+  margin-left: auto;
+  margin-right: $sp-4;
+
+  a {
+    font-size: $fs-sm;
+    color: $color-ink-muted;
+    font-weight: $fw-medium;
+
+    &:hover { color: $color-primary; }
+  }
+}
+
+.main {
+  @include container($max-w-content);
+  padding-block: $sp-10;
+}
+
+.h1 {
+  font-family: $font-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.025em;
+  margin-bottom: $sp-2;
+}
+
+.subtitle {
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+  margin-bottom: $sp-8;
+}
+
+.list {
+  display: grid;
+  gap: $sp-3;
+}
+
+.row {
+  @include card;
+  padding: $sp-5 $sp-6;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: $sp-5;
+  text-decoration: none;
+  color: inherit;
+  transition: all $dur-fast $ease-out;
+
+  &:hover {
+    border-color: $color-primary;
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.rowDate {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid $color-border;
+  padding-right: $sp-5;
+  min-width: 64px;
+
+  .day { font-family: $font-serif; font-size: $fs-2xl; line-height: 1; font-weight: $fw-semibold; }
+  .month { font-size: $fs-xs; letter-spacing: 0.1em; text-transform: uppercase; color: $color-ink-muted; margin-top: 4px; }
+}
+
+.rowMeta {
+  display: grid;
+  gap: 4px;
+
+  .when { font-weight: $fw-semibold; font-family: $font-serif; font-size: $fs-md; }
+  .where { font-size: $fs-sm; color: $color-ink-muted; }
+}
+
+.rowChevron {
+  color: $color-ink-subtle;
+  font-size: $fs-xl;
+}
+
+.empty {
+  @include card;
+  padding: $sp-12;
+  text-align: center;
+  color: $color-ink-muted;
+}
+
+.statusPill {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: $fw-semibold;
+  padding: 4px 8px;
+  border-radius: $radius-full;
+  background: $color-success-tint;
+  color: $color-success;
+
+  &.completed { background: $color-surface-raised; color: $color-ink-muted; }
+  &.cancelled { background: $color-danger-tint; color: $color-danger; }
+}
+
+// Availability grid
+.availGrid {
+  @include card;
+  padding: $sp-6;
+  overflow-x: auto;
+}
+
+.availTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-ink-muted;
+    font-weight: $fw-semibold;
+    padding: $sp-2;
+    text-align: center;
+  }
+
+  td {
+    text-align: center;
+  }
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 36px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background: $color-success-tint;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+  font-size: $fs-xs;
+  color: $color-ink-muted;
+
+  &:hover { border-color: $color-primary; }
+  &.off { background: $color-surface-raised; color: $color-ink-subtle; opacity: 0.6; }
+  &.booked { background: $color-primary; color: $color-primary-ink; cursor: not-allowed; border-color: $color-primary; }
+}
+
+.legend {
+  margin-top: $sp-4;
+  display: flex;
+  gap: $sp-5;
+  font-size: $fs-xs;
+  color: $color-ink-muted;
+  flex-wrap: wrap;
+
+  .swatch {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: -3px;
+    border: 1px solid $color-border;
+  }
+}
+
+// Booking detail
+.detailGrid {
+  display: grid;
+  gap: $sp-6;
+
+  @include breakpoint-up(lg) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.detailCard {
+  @include card;
+  padding: $sp-8;
+}
+
+.kv {
+  display: grid;
+  gap: $sp-4;
+
+  .pair {
+    display: grid;
+    gap: 2px;
+    padding-bottom: $sp-3;
+    border-bottom: 1px solid $color-border;
+
+    dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: $color-ink-muted; font-weight: $fw-semibold; }
+    dd { margin: 0; font-size: $fs-base; }
+  }
+}
+
+.bigBtn {
+  display: block;
+  width: 100%;
+  padding: $sp-4 $sp-5;
+  background: $color-ink;
+  color: $color-bg;
+  border-radius: $radius-md;
+  font-weight: $fw-semibold;
+  text-align: center;
+  font-size: $fs-sm;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background $dur-fast $ease-out;
+
+  &:hover:not(:disabled) { background: $color-primary; color: $color-primary-ink; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.altBtn {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: $sp-4 $sp-5;
+  background: transparent;
+  border: 1px solid $color-border-strong;
+  color: $color-ink;
+  border-radius: $radius-md;
+  font-weight: $fw-medium;
+  text-decoration: none;
+  font-size: $fs-sm;
+
+  &:hover { border-color: $color-primary; color: $color-primary; }
+}
+
+.stack > * + * { margin-top: $sp-3; }

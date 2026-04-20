@@ -1,0 +1,61 @@
+@use "./tokens" as *;
+@use "./mixins" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: $color-bg;
+  color: $color-ink;
+  font-family: $font-sans;
+  font-size: $fs-base;
+  line-height: $lh-normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: $fw-semibold;
+  line-height: $lh-tight;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $dur-fast $ease-out;
+  &:hover { color: $color-primary-hover; }
+  @include focus-ring;
+  border-radius: 2px;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+::selection {
+  background: $color-primary;
+  color: $color-primary-ink;
+}

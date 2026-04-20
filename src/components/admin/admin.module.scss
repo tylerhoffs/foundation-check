@@ -1,0 +1,139 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+.invite {
+  @include card;
+  padding: $sp-6;
+  margin-bottom: $sp-8;
+  display: grid;
+  gap: $sp-3;
+}
+
+.row3 {
+  display: grid;
+  gap: $sp-3;
+  grid-template-columns: 1fr;
+
+  @include breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.input {
+  border: 1px solid $color-border-strong;
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: $sp-3 $sp-4;
+  font-size: $fs-base;
+  color: $color-ink;
+  transition: border-color $dur-fast $ease-out;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(184, 67, 31, 0.12);
+  }
+}
+
+.btn {
+  padding: $sp-3 $sp-5;
+  background: $color-ink;
+  color: $color-bg;
+  border-radius: $radius-md;
+  font-weight: $fw-semibold;
+  font-size: $fs-sm;
+  cursor: pointer;
+  border: 0;
+  justify-self: start;
+
+  &:hover:not(:disabled) { background: $color-primary; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.err {
+  margin: 0;
+  font-size: $fs-sm;
+  color: $color-danger;
+}
+
+.tableWrap {
+  @include card;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $fs-sm;
+
+  th, td {
+    padding: $sp-3 $sp-4;
+    text-align: left;
+    border-bottom: 1px solid $color-border;
+  }
+
+  th {
+    background: $color-surface-raised;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-ink-muted;
+    font-weight: $fw-semibold;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pill {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: $fw-semibold;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  border: 0;
+  cursor: pointer;
+  transition: all $dur-fast $ease-out;
+
+  &.on { background: $color-success-tint; color: $color-success; }
+  &.off { background: $color-danger-tint; color: $color-danger; }
+  &:hover { opacity: 0.8; }
+}
+
+.blackoutForm {
+  @include card;
+  padding: $sp-6;
+  margin-bottom: $sp-8;
+  display: grid;
+  gap: $sp-3;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+
+  label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-ink-muted;
+    font-weight: $fw-semibold;
+  }
+}
+
+.removeBtn {
+  background: transparent;
+  border: 1px solid $color-border;
+  color: $color-danger;
+  padding: 4px 10px;
+  border-radius: $radius-sm;
+  font-size: $fs-xs;
+  cursor: pointer;
+
+  &:hover { background: $color-danger-tint; border-color: $color-danger; }
+}

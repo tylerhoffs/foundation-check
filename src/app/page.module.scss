@@ -1,0 +1,552 @@
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+
+// --- Top bar ---
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($color-bg, 0.88);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid rgba($color-border, 0.6);
+}
+
+.navInner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: $sp-4;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: $font-serif;
+  font-size: $fs-lg;
+  font-weight: $fw-semibold;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  color: $color-ink;
+
+  &::before {
+    content: "";
+    width: 22px; height: 22px;
+    display: inline-block;
+    background:
+      radial-gradient(circle at 50% 35%, $color-primary 0 3px, transparent 3.5px),
+      linear-gradient(180deg, #e9d8b8 0 35%, #c6a37a 35% 60%, #8a6137 60% 100%);
+    border-radius: 50%;
+    border: 1.5px solid $color-ink;
+  }
+}
+
+.navLinks {
+  display: none;
+  gap: $sp-6;
+  font-size: $fs-sm;
+  color: $color-ink-muted;
+
+  a { color: inherit; &:hover { color: $color-primary; } }
+
+  @include breakpoint-up(md) { display: flex; }
+}
+
+.navCta {
+  font-size: $fs-sm;
+  color: $color-ink;
+  font-weight: $fw-medium;
+  padding: $sp-2 $sp-4;
+  border: 1px solid $color-ink;
+  border-radius: $radius-full;
+  transition: all $dur-fast $ease-out;
+
+  &:hover { background: $color-ink; color: $color-bg; }
+}
+
+// --- Hero ---
+.hero {
+  position: relative;
+  padding-block: $sp-12 $sp-20;
+
+  @include breakpoint-up(lg) {
+    padding-block: $sp-16 $sp-24;
+  }
+}
+
+.heroInner {
+  @include container;
+  display: grid;
+  gap: $sp-10;
+
+  @include breakpoint-up(lg) {
+    grid-template-columns: 1.05fr 1fr;
+    gap: $sp-16;
+    align-items: start;
+  }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $color-primary;
+  font-weight: $fw-semibold;
+  margin-bottom: $sp-5;
+
+  &::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: $color-primary;
+  }
+}
+
+.heroTitle {
+  font-family: $font-serif;
+  font-weight: $fw-semibold;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+  margin: 0 0 $sp-6;
+
+  em {
+    font-style: italic;
+    font-weight: $fw-medium;
+    color: $color-primary;
+  }
+}
+
+.heroLede {
+  font-size: $fs-md;
+  line-height: $lh-relaxed;
+  color: $color-ink-muted;
+  max-width: 48ch;
+  margin-bottom: $sp-8;
+
+  @include breakpoint-up(md) { font-size: $fs-lg; }
+}
+
+.heroPoints {
+  display: grid;
+  gap: $sp-4;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 $sp-8;
+  max-width: 48ch;
+
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $sp-3;
+    align-items: start;
+    font-size: $fs-sm;
+    color: $color-ink-muted;
+    padding-block: $sp-3;
+    border-top: 1px solid $color-border;
+
+    &:last-child { border-bottom: 1px solid $color-border; }
+
+    strong {
+      display: block;
+      color: $color-ink;
+      font-weight: $fw-semibold;
+      margin-bottom: 2px;
+    }
+  }
+}
+
+.heroPointNum {
+  font-family: $font-serif;
+  font-size: $fs-md;
+  font-weight: $fw-semibold;
+  color: $color-primary;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.heroAside {
+  position: relative;
+  z-index: 2;
+
+  @include breakpoint-up(lg) {
+    position: sticky;
+    top: calc(64px + #{$sp-4});
+  }
+}
+
+// --- Stat band ---
+.stats {
+  border-block: 1px solid $color-border;
+  background: $color-surface-raised;
+}
+
+.statsInner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+
+  @include breakpoint-up(md) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stat {
+  padding: $sp-8 $sp-4;
+  border-inline-end: 1px solid $color-border;
+
+  &:last-child { border-inline-end: 0; }
+
+  @include breakpoint-up(md) { padding: $sp-10 $sp-6; }
+}
+
+.statValue {
+  font-family: $font-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: $fw-semibold;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: $color-ink;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: $sp-2;
+
+  em {
+    font-size: 0.55em;
+    vertical-align: 0.55em;
+    color: $color-primary;
+    font-style: normal;
+    margin-left: 4px;
+    font-weight: $fw-medium;
+  }
+}
+
+.statLabel {
+  font-size: $fs-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: $color-ink-muted;
+  font-weight: $fw-medium;
+  line-height: 1.35;
+}
+
+// --- Editorial section ---
+.editorial {
+  padding-block: $sp-20 $sp-16;
+
+  @include breakpoint-up(lg) { padding-block: $sp-24 $sp-20; }
+}
+
+.editorialInner {
+  @include container;
+  display: grid;
+  gap: $sp-12;
+
+  @include breakpoint-up(lg) {
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: $sp-16;
+  }
+}
+
+.editorialMeta {
+  position: relative;
+
+  &::before {
+    content: "§ 01";
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: $fs-sm;
+    color: $color-primary;
+    display: block;
+    margin-bottom: $sp-3;
+  }
+}
+
+.editorialTitle {
+  font-family: $font-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: $fw-medium;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+  margin: 0;
+}
+
+.editorialTag {
+  margin-top: $sp-6;
+  padding: $sp-4 0 0;
+  border-top: 1px solid $color-ink;
+  font-size: $fs-sm;
+  color: $color-ink-muted;
+  max-width: 32ch;
+}
+
+.editorialBody {
+  font-size: $fs-md;
+  line-height: $lh-relaxed;
+  color: $color-ink;
+
+  p + p { margin-top: $sp-4; }
+
+  p:first-child::first-letter {
+    font-family: $font-serif;
+    font-size: 4.25rem;
+    float: left;
+    line-height: 0.9;
+    padding: 6px 8px 0 0;
+    color: $color-primary;
+    font-weight: $fw-medium;
+  }
+}
+
+// --- Process ---
+.process {
+  background: $color-ink;
+  color: $color-bg;
+  padding-block: $sp-20;
+  position: relative;
+  overflow: hidden;
+}
+
+.processInner {
+  @include container;
+  position: relative;
+  z-index: 1;
+}
+
+.processHead {
+  display: grid;
+  gap: $sp-4;
+  margin-bottom: $sp-12;
+  max-width: 44ch;
+}
+
+.processLabel {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba($color-bg, 0.55);
+}
+
+.processTitle {
+  font-family: $font-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: $fw-medium;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.processGrid {
+  display: grid;
+  gap: $sp-8;
+  grid-template-columns: 1fr;
+
+  @include breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.processStep {
+  padding-top: $sp-6;
+  border-top: 1px solid rgba($color-bg, 0.15);
+  display: grid;
+  gap: $sp-3;
+
+  h3 {
+    font-family: $font-serif;
+    font-size: $fs-xl;
+    font-weight: $fw-medium;
+    color: $color-bg;
+  }
+  p {
+    font-size: $fs-sm;
+    line-height: 1.55;
+    color: rgba($color-bg, 0.7);
+  }
+}
+
+.processNum {
+  font-family: $font-serif;
+  font-style: italic;
+  font-size: $fs-2xl;
+  color: $color-primary;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+// --- FAQ ---
+.faq {
+  padding-block: $sp-20;
+}
+
+.faqInner {
+  @include container;
+  display: grid;
+  gap: $sp-10;
+
+  @include breakpoint-up(lg) {
+    grid-template-columns: 1fr 1.5fr;
+    gap: $sp-16;
+  }
+}
+
+.faqHead h2 {
+  font-family: $font-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: $fw-medium;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.faqHead p {
+  margin-top: $sp-4;
+  color: $color-ink-muted;
+  font-size: $fs-sm;
+  line-height: 1.6;
+}
+
+.faqList {
+  display: grid;
+  gap: 0;
+}
+
+.faqItem {
+  border-top: 1px solid $color-border;
+
+  &:last-child { border-bottom: 1px solid $color-border; }
+
+  summary {
+    list-style: none;
+    padding: $sp-5 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: $font-serif;
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+    color: $color-ink;
+    transition: color $dur-fast $ease-out;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { color: $color-primary; }
+
+    &::after {
+      content: "+";
+      font-family: $font-serif;
+      font-size: $fs-xl;
+      color: $color-primary;
+      transition: transform $dur-base $ease-out;
+    }
+  }
+
+  &[open] summary::after { content: "−"; }
+
+  .faqAnswer {
+    padding: 0 0 $sp-6;
+    color: $color-ink-muted;
+    font-size: $fs-sm;
+    line-height: 1.7;
+    max-width: 60ch;
+  }
+}
+
+// --- CTA band ---
+.cta {
+  padding-block: $sp-16;
+  background: $color-surface-raised;
+  border-block: 1px solid $color-border;
+}
+
+.ctaInner {
+  @include container;
+  display: grid;
+  gap: $sp-6;
+  align-items: center;
+
+  @include breakpoint-up(md) {
+    grid-template-columns: 1.4fr auto;
+  }
+}
+
+.ctaTitle {
+  font-family: $font-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: $fw-medium;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.ctaButton {
+  justify-self: start;
+  padding: $sp-4 $sp-6;
+  background: $color-primary;
+  color: $color-primary-ink;
+  border-radius: $radius-full;
+  font-weight: $fw-semibold;
+  font-size: $fs-sm;
+  letter-spacing: 0.02em;
+  transition: background $dur-fast $ease-out;
+
+  &:hover { background: $color-primary-hover; color: $color-primary-ink; }
+}
+
+// --- Footer ---
+.footer {
+  padding: $sp-10 0 $sp-8;
+  background: $color-ink;
+  color: rgba($color-bg, 0.65);
+  font-size: $fs-sm;
+}
+
+.footerInner {
+  @include container;
+  display: grid;
+  gap: $sp-6;
+
+  @include breakpoint-up(md) {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footerBrand {
+  font-family: $font-serif;
+  color: $color-bg;
+  font-size: $fs-lg;
+  font-weight: $fw-medium;
+  margin-bottom: $sp-2;
+}
+
+.footerCol h4 {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $color-bg;
+  margin-bottom: $sp-3;
+  font-weight: $fw-semibold;
+}
+
+.footerCol ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: grid; gap: $sp-2;
+
+  a { color: inherit; &:hover { color: $color-bg; } }
+}
+
+.footerBottom {
+  @include container;
+  margin-top: $sp-8;
+  padding-top: $sp-6;
+  border-top: 1px solid rgba($color-bg, 0.1);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $sp-3;
+  font-size: $fs-xs;
+}
